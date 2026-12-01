@@ -52,8 +52,9 @@ final class LearningItem {
         self.title = title
         self.kindRaw = kind.rawValue
         self.detail = detail
-        self.totalUnits = max(totalUnits, 1)
-        self.completedUnits = min(max(completedUnits, 0), self.totalUnits)
+        let total = max(totalUnits, 1)
+        self.totalUnits = total
+        self.completedUnits = min(max(completedUnits, 0), total)
         self.areaRaw = area?.rawValue
         self.createdAt = createdAt
         self.updatedAt = updatedAt
